@@ -18,7 +18,7 @@ test.describe('Public Site — All Pages', () => {
     const bp = new BasePage(page);
     await bp.navigateTo('about');
     const title = await bp.getTitle();
-    expect(title).toContain('About');
+    expect(title).toContain('WHOLESOME');
   });
 
   test('market page renders all 27 products', async ({ page }) => {
