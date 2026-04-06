@@ -49,11 +49,18 @@ describe('Router', () => {
   });
 
   it('all expected routes are represented', () => {
-    const validPaths = ['', 'home', 'about', 'market', 'product', 'roster', 'gallery', 'community', 'events', 'faq'];
+    const validPaths = ['', 'home', 'about', 'market', 'product', 'roster', 'gallery', 'community', 'events', 'faq', 'admin'];
     validPaths.forEach(p => {
       const { path } = parseHash(`#${p}`);
       expect(path).toBe(p);
     });
+  });
+});
+
+describe('Admin route', () => {
+  it('admin is a valid route path', () => {
+    const { path } = parseHash('#admin');
+    expect(path).toBe('admin');
   });
 });
 
