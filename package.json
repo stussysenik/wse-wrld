@@ -1,0 +1,31 @@
+{
+  "name": "wholesome-era-crew",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "WSE WRLD - Wholesome Era crew app for desktop and mobile",
+  "scripts": {
+    "dev": "concurrently -n api,web -c magenta,cyan \"cd server && mix phx.server\" \"vite\"",
+    "dev:web": "vite",
+    "dev:api": "cd server && mix phx.server",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run && cd server && mix test",
+    "test:web": "vitest run",
+    "test:api": "cd server && mix test",
+    "test:watch": "vitest",
+    "tauri": "tauri",
+    "start": "concurrently -n api,web -c magenta,cyan \"cd server && mix phx.server\" \"vite\""
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.10.1",
+    "concurrently": "^9.2.1",
+    "jsdom": "^29.0.1",
+    "vite": "^8.0.5",
+    "vitest": "^4.1.2"
+  },
+  "dependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.0.0",
+    "svelte": "^5.55.1"
+  }
+}
