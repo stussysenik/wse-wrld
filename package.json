@@ -14,12 +14,17 @@
     "test:web": "vitest run",
     "test:api": "cd server && mix test",
     "test:watch": "vitest",
+    "test:e2e": "npx playwright test --config tests/e2e/playwright.config.js",
+    "test:e2e:cy": "npx cypress run",
+    "test:all": "vitest run && npx playwright test --config tests/e2e/playwright.config.js",
     "tauri": "tauri",
     "start": "concurrently -n api,web -c magenta,cyan \"cd server && mix phx.server\" \"vite\""
   },
   "devDependencies": {
+    "@playwright/test": "^1.59.1",
     "@tauri-apps/cli": "^2.10.1",
     "concurrently": "^9.2.1",
+    "cypress": "^15.13.0",
     "jsdom": "^29.0.1",
     "vite": "^8.0.5",
     "vitest": "^4.1.2"
