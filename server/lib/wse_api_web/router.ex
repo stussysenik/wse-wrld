@@ -8,10 +8,10 @@ defmodule WseApiWeb.Router do
   scope "/api", WseApiWeb do
     pipe_through :api
 
-    resources "/products", ProductController, only: [:index, :show], param: "slug"
-    resources "/artists", ArtistController, only: [:index, :show], param: "slug"
-    resources "/events", EventController, only: [:index]
-    resources "/faqs", FaqController, only: [:index]
+    resources "/products", ProductController, only: [:index, :show, :create, :update, :delete], param: "slug"
+    resources "/artists", ArtistController, only: [:index, :show, :create, :update, :delete], param: "slug"
+    resources "/events", EventController, only: [:index, :create, :update, :delete]
+    resources "/faqs", FaqController, only: [:index, :create, :update, :delete]
     get "/gallery", GalleryController, :index
     get "/health", HealthController, :index
   end

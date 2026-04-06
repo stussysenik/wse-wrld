@@ -27,4 +27,20 @@ defmodule WseApi.Artists do
       artist -> {:ok, artist}
     end
   end
+
+  def create_artist(attrs) do
+    %Artist{}
+    |> Artist.changeset(attrs)
+    |> Repo.insert()
+  end
+
+  def update_artist(%Artist{} = artist, attrs) do
+    artist
+    |> Artist.changeset(attrs)
+    |> Repo.update()
+  end
+
+  def delete_artist(%Artist{} = artist) do
+    Repo.delete(artist)
+  end
 end

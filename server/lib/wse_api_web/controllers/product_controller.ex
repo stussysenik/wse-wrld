@@ -25,6 +25,42 @@ defmodule WseApiWeb.ProductController do
     end
   end
 
+  def create(conn, %{"product" => params}) do
+    case Catalog.create_product(params) do
+      {:ok, product} ->
+        conn |> put_status(:created) |> json(%{data: product_json(product)})
+      {:error, changeset} ->
+        conn |> put_status(:unprocessable_entity) |> json(%{errors: format_errors(changeset)})
+    end
+  end
+
+  def update(conn, %{"slug" => slug, "product" => params}) do
+    with {:ok, product} <- Catalog.get_product(slug),
+         {:ok, updated} <- Catalog.update_product(product, params) do
+      json(conn, %{data: product_json(updated)})
+    else
+      {:error, :not_found} -> conn |> put_status(:not_found) |> json(%{error: "Not found"})
+      {:error, changeset} -> conn |> put_status(:unprocessable_entity) |> json(%{errors: format_errors(changeset)})
+    end
+  end
+
+  def delete(conn, %{"slug" => slug}) do
+    with {:ok, product} <- Catalog.get_product(slug),
+         {:ok, _} <- Catalog.delete_product(product) do
+      send_resp(conn, :no_content, "")
+    else
+      {:error, :not_found} -> conn |> put_status(:not_found) |> json(%{error: "Not found"})
+    end
+  end
+
+  defp format_errors(changeset) do
+    Ecto.Changeset.traverse_errors(changeset, fn {msg, opts} ->
+      Regex.replace(~r"%{(\w+)}", msg, fn _, key ->
+        opts |> Keyword.get(String.to_existing_atom(key), key) |> to_string()
+      end)
+    end)
+  end
+
   defp product_json(product) do
     %{
       id: product.id,

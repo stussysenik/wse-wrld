@@ -20,6 +20,42 @@ defmodule WseApiWeb.ArtistController do
     end
   end
 
+  def create(conn, %{"artist" => params}) do
+    case Artists.create_artist(params) do
+      {:ok, artist} ->
+        conn |> put_status(:created) |> json(%{data: artist_json(artist)})
+      {:error, changeset} ->
+        conn |> put_status(:unprocessable_entity) |> json(%{errors: format_errors(changeset)})
+    end
+  end
+
+  def update(conn, %{"slug" => slug, "artist" => params}) do
+    with {:ok, artist} <- Artists.get_artist(slug),
+         {:ok, updated} <- Artists.update_artist(artist, params) do
+      json(conn, %{data: artist_json(updated)})
+    else
+      {:error, :not_found} -> conn |> put_status(:not_found) |> json(%{error: "Not found"})
+      {:error, changeset} -> conn |> put_status(:unprocessable_entity) |> json(%{errors: format_errors(changeset)})
+    end
+  end
+
+  def delete(conn, %{"slug" => slug}) do
+    with {:ok, artist} <- Artists.get_artist(slug),
+         {:ok, _} <- Artists.delete_artist(artist) do
+      send_resp(conn, :no_content, "")
+    else
+      {:error, :not_found} -> conn |> put_status(:not_found) |> json(%{error: "Not found"})
+    end
+  end
+
+  defp format_errors(changeset) do
+    Ecto.Changeset.traverse_errors(changeset, fn {msg, opts} ->
+      Regex.replace(~r"%{(\w+)}", msg, fn _, key ->
+        opts |> Keyword.get(String.to_existing_atom(key), key) |> to_string()
+      end)
+    end)
+  end
+
   defp artist_json(artist) do
     %{
       id: artist.id,
