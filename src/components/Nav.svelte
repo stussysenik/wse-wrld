@@ -18,6 +18,7 @@
     ['community', 'Community'],
     ['events', 'Events'],
     ['faq', 'FAQ'],
+    ['admin', 'Admin'],
   ];
 
   let menuOpen = $state(false);

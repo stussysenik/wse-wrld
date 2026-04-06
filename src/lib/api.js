@@ -53,6 +53,39 @@ export async function apiFetch(path, params = {}) {
 }
 
 /**
+ * Write to the Phoenix API (POST/PUT/DELETE).
+ * @param {string} path - API path
+ * @param {'POST'|'PUT'|'DELETE'} method - HTTP method
+ * @param {Record<string, any>} [body] - Request body
+ * @returns {Promise<ApiResponse>}
+ */
+export async function apiWrite(path, method, body) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  try {
+    const res = await fetch(`${API_BASE}${path}`, {
+      method,
+      signal: controller.signal,
+      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    clearTimeout(timer);
+    if (method === 'DELETE' && res.status === 204) {
+      return { ok: true, data: null, fromApi: true };
+    }
+    if (!res.ok) {
+      const json = await res.json().catch(() => ({}));
+      return { ok: false, data: null, error: json.errors || `HTTP ${res.status}`, fromApi: true };
+    }
+    const json = await res.json();
+    return { ok: true, data: json.data ?? json, fromApi: true };
+  } catch (err) {
+    clearTimeout(timer);
+    return { ok: false, data: null, error: err.message, fromApi: false };
+  }
+}
+
+/**
  * Fetch products from the API, optionally filtered by category.
  * @param {string} [category] - Filter by category (omit for all)
  * @returns {Promise<ApiResponse>}

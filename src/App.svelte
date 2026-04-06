@@ -17,6 +17,7 @@
   import Community from './pages/Community.svelte';
   import Events from './pages/Events.svelte';
   import Faq from './pages/Faq.svelte';
+  import Admin from './pages/Admin.svelte';
 
   /** @type {Record<string, typeof Home>} */
   const pageMap = {
@@ -30,6 +31,7 @@
     'community': Community,
     'events': Events,
     'faq': Faq,
+    'admin': Admin,
   };
 
   let path = $derived(getPath());
