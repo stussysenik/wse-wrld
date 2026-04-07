@@ -29,3 +29,5 @@ wse_api-*.tar
 *.db
 *.db-*
 
+.vercel
+.env*.local
