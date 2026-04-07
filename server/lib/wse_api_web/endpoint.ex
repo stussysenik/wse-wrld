@@ -47,7 +47,7 @@ defmodule WseApiWeb.Endpoint do
   plug Plug.Session, @session_options
 
   plug Corsica,
-    origins: :all,
+    origins: "*",
     allow_methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers: ["content-type", "accept", "authorization"]
 
