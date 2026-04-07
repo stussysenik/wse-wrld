@@ -1,0 +1,10 @@
+server/
+src-tauri/
+cypress/
+test-results/
+flows/
+openspec/
+docs/
+scripts/
+*.db
+*.db-*
