@@ -1,37 +1,40 @@
 {
-  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "WSE World",
-  "version": "1.0.0",
-  "identifier": "world.wse.app",
-  "build": {
-    "frontendDist": "../dist",
-    "devUrl": "http://localhost:5173",
-    "beforeDevCommand": "npm run dev:web",
-    "beforeBuildCommand": "npm run build"
-  },
-  "app": {
-    "windows": [
-      {
-        "title": "WSE WRLD",
-        "width": 420,
-        "height": 812,
-        "resizable": true,
-        "fullscreen": false
-      }
-    ],
-    "security": {
-      "csp": "default-src 'self'; img-src 'self' https://static.wixstatic.com https://images.unsplash.com data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://www.wse.world http://localhost:4000"
-    }
-  },
-  "bundle": {
-    "active": true,
-    "targets": "all",
-    "icon": [
-      "icons/32x32.png",
-      "icons/128x128.png",
-      "icons/128x128@2x.png",
-      "icons/icon.icns",
-      "icons/icon.ico"
-    ]
-  }
+        "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+        "productName": "WSE World",
+        "version": "1.0.0",
+        "identifier": "world.wse.app",
+        "build": {
+                "frontendDist": "../dist",
+                "devUrl": "http://localhost:5173",
+                "beforeDevCommand": "npm run dev:web",
+                "beforeBuildCommand": "npm run build"
+        },
+        "app": {
+                "windows": [
+                        {
+                                "title": "WSE WRLD",
+                                "width": 420,
+                                "height": 812,
+                                "resizable": true,
+                                "fullscreen": false
+                        }
+                ],
+                "security": {
+                        "csp": "default-src 'self'; img-src 'self' https://static.wixstatic.com https://images.unsplash.com data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://www.wse.world http://localhost:4000"
+                }
+        },
+        "bundle": {
+                "active": true,
+                "targets": "all",
+                "iOS": {
+                        "developmentTeam": "95MF6RX2GK"
+                },
+                "icon": [
+                        "icons/32x32.png",
+                        "icons/128x128.png",
+                        "icons/128x128@2x.png",
+                        "icons/icon.icns",
+                        "icons/icon.ico"
+                ]
+        }
 }
