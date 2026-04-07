@@ -1,0 +1,20 @@
+appId: world.wse.app
+name: Browse Market
+---
+# Navigate to Market page
+- tapOn: "Market"
+- assertVisible: "From the Market"
+
+# Test category filtering
+- tapOn: "Originals"
+- assertVisible: "Love Akki"
+
+- tapOn: "Art Prints"
+- assertVisible: "From Hart St"
+
+- tapOn: "All"
+- assertVisible: "WSE Jersey"
+
+# Open a product detail
+- tapOn: "Love Akki"
+- assertVisible: "$250"

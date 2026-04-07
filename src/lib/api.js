@@ -7,7 +7,7 @@
  */
 
 /** @type {string} Base URL for the Phoenix API */
-const API_BASE = 'http://localhost:4000/api';
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
 
 /** @type {number} Request timeout in ms */
 const TIMEOUT_MS = 3000;
@@ -134,6 +134,40 @@ export function fetchFaqs() {
  */
 export function fetchGallery() {
   return apiFetch('/gallery');
+}
+
+/**
+ * Fetch all shows from the API.
+ * @returns {Promise<ApiResponse>}
+ */
+export function fetchShows() {
+  return apiFetch('/shows');
+}
+
+/**
+ * Fetch a single show by slug.
+ * @param {string} slug - Show slug
+ * @returns {Promise<ApiResponse>}
+ */
+export function fetchShow(slug) {
+  return apiFetch(`/shows/${slug}`);
+}
+
+/**
+ * Fetch all monthly galleries from the API.
+ * @returns {Promise<ApiResponse>}
+ */
+export function fetchGalleries() {
+  return apiFetch('/galleries');
+}
+
+/**
+ * Fetch a single monthly gallery by slug.
+ * @param {string} slug - Gallery slug
+ * @returns {Promise<ApiResponse>}
+ */
+export function fetchGalleryMonth(slug) {
+  return apiFetch(`/galleries/${slug}`);
 }
 
 /**

@@ -12,13 +12,10 @@
   const links = [
     ['home', 'Home'],
     ['about', 'About'],
-    ['market', 'Market'],
     ['roster', 'Roster'],
-    ['gallery', 'Gallery'],
+    ['market', 'Market'],
+    ['archive', 'Archive'],
     ['community', 'Community'],
-    ['events', 'Events'],
-    ['faq', 'FAQ'],
-    ['admin', 'Admin'],
   ];
 
   let menuOpen = $state(false);

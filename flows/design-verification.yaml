@@ -1,0 +1,33 @@
+appId: world.wse.app
+name: Design Verification
+---
+# Capture screenshots of key pages for visual review
+
+# Home page
+- assertVisible: "WHOLESOME"
+- takeScreenshot: screenshots/home
+
+# Market page
+- tapOn: "Market"
+- assertVisible: "From the Market"
+- takeScreenshot: screenshots/market
+
+# Roster page with crew
+- tapOn: "Roster"
+- assertVisible: "Founding Crew"
+- takeScreenshot: screenshots/roster
+
+# Archive page
+- tapOn: "Archive"
+- assertVisible: "THE ARCHIVE"
+- takeScreenshot: screenshots/archive
+
+# Show detail page
+- tapOn: "SUNNIER DAYS AHEAD"
+- assertVisible: "About This Show"
+- takeScreenshot: screenshots/show-detail
+
+# Community page
+- tapOn: "Back to Archive"
+- tapOn: "Community"
+- takeScreenshot: screenshots/community

@@ -1,0 +1,30 @@
+appId: world.wse.app
+name: Navigate Shows
+---
+# Navigate to Archive and open each show detail page
+- tapOn: "Archive"
+- assertVisible: "THE ARCHIVE"
+- assertVisible: "Exhibitions & Events"
+
+# Open Sunnier Days Ahead show
+- tapOn: "SUNNIER DAYS AHEAD"
+- assertVisible: "About This Show"
+- assertVisible: "Participating Artists"
+- tapOn: "Back to Archive"
+
+# Open WE3 Art Show
+- tapOn: "WE3 ART SHOW"
+- assertVisible: "About This Show"
+- tapOn: "Back to Archive"
+
+# Open Wholesome Holidayz
+- tapOn: "WHOLESOME HOLIDAYZ"
+- assertVisible: "About This Show"
+- tapOn: "Back to Archive"
+
+# Verify all shows visible on archive
+- assertVisible: "SUNNIER DAYS AHEAD"
+- assertVisible: "WE3 ART SHOW"
+- assertVisible: "WHOLESOME HOLIDAYZ"
+- assertVisible: "WE2"
+- assertVisible: "WHOLESOME ERA 1"

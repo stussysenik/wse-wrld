@@ -1,0 +1,42 @@
+appId: world.wse.app
+name: Content Pages
+---
+# Navigate to Roster
+- tapOn: "Roster"
+- assertVisible: "WSE"
+- assertVisible: "ROSTER"
+- assertVisible: "Founding Crew"
+- assertVisible: "SIM"
+- assertVisible: "ARICK"
+- assertVisible: "Bangkok, Thailand"
+- assertVisible: "Baltimore, Maryland"
+
+# Navigate to About
+- tapOn: "About"
+- assertVisible: "About"
+
+# Scroll to footer and check content links
+- scrollUntilVisible:
+    element: "Store Policy"
+    direction: DOWN
+
+# Navigate to Store Policy
+- tapOn: "Store Policy"
+- assertVisible: "Purchasing Terms"
+- assertVisible: "Original Artworks"
+
+# Navigate to Shipping & Returns
+- scrollUntilVisible:
+    element: "Shipping & Returns"
+    direction: DOWN
+- tapOn: "Shipping & Returns"
+- assertVisible: "Delivery Information"
+- assertVisible: "International Shipping"
+
+# Navigate to Production & Collab
+- scrollUntilVisible:
+    element: "Production & Collab"
+    direction: DOWN
+- tapOn: "Production & Collab"
+- assertVisible: "How We Create"
+- assertVisible: "Collaborate With Us"

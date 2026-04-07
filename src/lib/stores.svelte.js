@@ -6,8 +6,8 @@
  * @module lib/stores
  */
 
-import { PRODUCTS, ARTISTS, EVENTS, FAQS, GALLERY_IMAGES } from './data.js';
-import { fetchProducts, fetchArtists, fetchEvents, fetchFaqs, fetchGallery, checkHealth } from './api.js';
+import { PRODUCTS, ARTISTS, EVENTS, FAQS, GALLERY_IMAGES, SHOWS, GALLERY_MONTHS } from './data.js';
+import { fetchProducts, fetchArtists, fetchEvents, fetchFaqs, fetchGallery, fetchShows, fetchShow, fetchGalleries, fetchGalleryMonth, checkHealth } from './api.js';
 import { asset } from './assets.js';
 
 /** @type {boolean} Whether the API is available */
@@ -126,6 +126,64 @@ export async function loadGallery() {
   return GALLERY_IMAGES.map(img => asset(img));
 }
 
+/**
+ * Load all shows.
+ * @returns {Promise<import('./data.js').Show[]>}
+ */
+export async function loadShows() {
+  if (apiAvailable) {
+    const res = await fetchShows();
+    if (res.ok && Array.isArray(res.data)) {
+      return res.data.map(normalizeShow);
+    }
+  }
+  return SHOWS;
+}
+
+/**
+ * Load a single show by slug.
+ * @param {string} slug - Show slug
+ * @returns {Promise<import('./data.js').Show | null>}
+ */
+export async function loadShow(slug) {
+  if (apiAvailable) {
+    const res = await fetchShow(slug);
+    if (res.ok && res.data) {
+      return normalizeShow(res.data);
+    }
+  }
+  return SHOWS.find(s => s.slug === slug) ?? null;
+}
+
+/**
+ * Load all monthly galleries.
+ * @returns {Promise<import('./data.js').GalleryMonth[]>}
+ */
+export async function loadGalleryMonths() {
+  if (apiAvailable) {
+    const res = await fetchGalleries();
+    if (res.ok && Array.isArray(res.data)) {
+      return res.data.map(normalizeGalleryMonth);
+    }
+  }
+  return GALLERY_MONTHS;
+}
+
+/**
+ * Load a single monthly gallery by slug.
+ * @param {string} slug - Gallery slug
+ * @returns {Promise<import('./data.js').GalleryMonth | null>}
+ */
+export async function loadGalleryMonth(slug) {
+  if (apiAvailable) {
+    const res = await fetchGalleryMonth(slug);
+    if (res.ok && res.data) {
+      return normalizeGalleryMonth(res.data);
+    }
+  }
+  return GALLERY_MONTHS.find(g => g.slug === slug) ?? null;
+}
+
 // ─── NORMALIZERS ────────────────────────────────────────────
 // Transform API JSON into the shape our Svelte components expect.
 
@@ -183,5 +241,38 @@ function normalizeFaq(f) {
   return {
     q: f.question,
     a: f.answer,
+  };
+}
+
+/**
+ * Normalize API show to match frontend Show type.
+ * @param {Record<string, any>} s - API show object
+ * @returns {import('./data.js').Show}
+ */
+function normalizeShow(s) {
+  return {
+    slug: s.slug,
+    title: s.title,
+    date: s.date,
+    description: s.description,
+    tag: s.tag,
+    heroImage: s.hero_image,
+    galleryImages: JSON.parse(s.gallery_images || '[]'),
+    artists: JSON.parse(s.artists || '[]'),
+  };
+}
+
+/**
+ * Normalize API gallery month to match frontend GalleryMonth type.
+ * @param {Record<string, any>} g - API gallery month object
+ * @returns {import('./data.js').GalleryMonth}
+ */
+function normalizeGalleryMonth(g) {
+  return {
+    slug: g.slug,
+    title: g.title,
+    month: g.month,
+    year: g.year,
+    images: JSON.parse(g.images || '[]'),
   };
 }

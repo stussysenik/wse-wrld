@@ -12,6 +12,7 @@ defmodule WseApi.Application do
       WseApi.Repo,
       {Ecto.Migrator,
        repos: Application.fetch_env!(:wse_api, :ecto_repos), skip: skip_migrations?()},
+      {Task, fn -> maybe_seed() end},
       {DNSCluster, query: Application.get_env(:wse_api, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: WseApi.PubSub},
       # Start a worker by calling: WseApi.Worker.start_link(arg)
@@ -32,6 +33,13 @@ defmodule WseApi.Application do
   def config_change(changed, _new, removed) do
     WseApiWeb.Endpoint.config_change(changed, removed)
     :ok
+  end
+
+  defp maybe_seed do
+    if WseApi.Repo.aggregate(WseApi.Catalog.Product, :count) == 0 do
+      seeds_file = Application.app_dir(:wse_api, "priv/repo/seeds.exs")
+      Code.eval_file(seeds_file)
+    end
   end
 
   defp skip_migrations?() do

@@ -18,6 +18,12 @@
   import Events from './pages/Events.svelte';
   import Faq from './pages/Faq.svelte';
   import Admin from './pages/Admin.svelte';
+  import Archive from './pages/Archive.svelte';
+  import ShowDetail from './pages/ShowDetail.svelte';
+  import GalleryDetail from './pages/GalleryDetail.svelte';
+  import StorePolicy from './pages/StorePolicy.svelte';
+  import ShippingReturns from './pages/ShippingReturns.svelte';
+  import Production from './pages/Production.svelte';
 
   /** @type {Record<string, typeof Home>} */
   const pageMap = {
@@ -32,15 +38,37 @@
     'events': Events,
     'faq': Faq,
     'admin': Admin,
+    'archive': Archive,
+    'store-policy': StorePolicy,
+    'shipping-returns': ShippingReturns,
+    'production': Production,
   };
 
   let path = $derived(getPath());
   let params = $derived(getParams());
-  let PageComponent = $derived(pageMap[path] || Home);
+
+  /**
+   * Resolve the page component for the current route.
+   * Handles parameterized routes like show/:slug and gallery-detail/:slug.
+   */
+  let routeBase = $derived(path.split('/')[0]);
+  let routeSlug = $derived(path.split('/')[1] || '');
+
+  let PageComponent = $derived(
+    routeBase === 'show' ? ShowDetail :
+    routeBase === 'gallery-detail' ? GalleryDetail :
+    pageMap[path] || Home
+  );
+
+  let pageProps = $derived(
+    routeBase === 'show' ? { slug: routeSlug } :
+    routeBase === 'gallery-detail' ? { slug: routeSlug } :
+    path === 'product' ? { params } :
+    {}
+  );
 
   // Scroll to top on route change
   $effect(() => {
-    // Access path to create dependency
     void path;
     if (typeof window !== 'undefined') {
       window.scrollTo(0, 0);
@@ -48,14 +76,10 @@
   });
 </script>
 
-<Nav active={path} />
+<Nav active={routeBase} />
 <main class="page-enter" key={path}>
   {#key path + JSON.stringify(params)}
-    {#if path === 'product'}
-      <PageComponent {params} />
-    {:else}
-      <PageComponent />
-    {/if}
+    <PageComponent {...pageProps} />
   {/key}
 </main>
 <Footer />

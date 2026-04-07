@@ -46,10 +46,14 @@ defmodule WseApiWeb.Endpoint do
   plug Plug.Head
   plug Plug.Session, @session_options
 
+  @cors_origins (System.get_env("CORS_ORIGINS") ||
+                   "http://localhost:5173,http://localhost:1420,tauri://localhost")
+                 |> String.split(",", trim: true)
+
   plug Corsica,
-    origins: ["http://localhost:5173", "http://localhost:1420", "tauri://localhost"],
-    allow_methods: ["GET"],
-    allow_headers: ["content-type"]
+    origins: @cors_origins,
+    allow_methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers: ["content-type", "accept", "authorization"]
 
   plug WseApiWeb.Router
 end

@@ -6,15 +6,17 @@
  * @module lib/data
  */
 
-import { asset, PRODUCT_IMAGES, ARTIST_IMAGES, GALLERY_IMAGES } from './assets.js';
+import { asset, PRODUCT_IMAGES, ARTIST_IMAGES, GALLERY_IMAGES, SHOW_IMAGES, CREW_IMAGES } from './assets.js';
 
 // ─── TYPEDEFS ──────────────────────────────────────────────
 
 /** @typedef {{ id: string, name: string, category: string, price: string, img: string, desc: string }} Product */
-/** @typedef {{ name: string, initial: string, role: string, bio: string, img: string }} Artist */
+/** @typedef {{ name: string, initial: string, role: string, bio: string, img: string, location?: string, skills?: string[] }} Artist */
 /** @typedef {{ title: string, date: string, desc: string, tag: string }} Event */
 /** @typedef {{ q: string, a: string }} FAQ */
 /** @typedef {{ key: string, label: string }} Category */
+/** @typedef {{ slug: string, title: string, date: string, description: string, tag: string, heroImage: string, galleryImages: string[], artists: string[] }} Show */
+/** @typedef {{ slug: string, title: string, month: number, year: number, images: string[] }} GalleryMonth */
 
 // ─── PRODUCTS ──────────────────────────────────────────────
 
@@ -87,6 +89,35 @@ export const FAQS = [
   { q: 'Can I return an item?', a: 'Original artworks and 1-of-1 pieces are final sale. Prints and apparel can be returned within 14 days unworn/undamaged. See our store policy for details.' },
   { q: 'How can I join the collective?', a: 'Wholesome Era is a family, not a company. We grow organically through genuine creative connection. Come to a show, make art, be part of the conversation.' },
   { q: 'Do you take commissions?', a: 'Individual artists may take commissions. Reach out via Instagram @wsecrew or email wholesomeera.us@gmail.com to inquire.' },
+];
+
+// ─── FOUNDING CREW ────────────────────────────────────────
+
+/** @type {Artist[]} Founding crew members featured prominently on the roster */
+export const CREW = [
+  { name: 'SIM', initial: 'S', role: 'Creative Director & Founder', bio: 'Visionary founder of Wholesome Era. Based in Bangkok, Thailand. Specializes in illustration, fine art, and graphic design.', img: asset(CREW_IMAGES['sim']), location: 'Bangkok, Thailand', skills: ['Illustration', 'Fine Art', 'Graphic Design'] },
+  { name: 'ARICK', initial: 'A', role: 'Garment Constructor & Creative Marketing', bio: 'Garment constructor and creative marketer based in Baltimore, Maryland. Specializes in screen printing, garment construction, and digital marketing.', img: asset(CREW_IMAGES['arick']), location: 'Baltimore, Maryland', skills: ['Screen Printing', 'Garment Construction', 'Digital Marketing'] },
+];
+
+// ─── SHOWS ────────────────────────────────────────────────
+
+/** @type {Show[]} */
+export const SHOWS = [
+  { slug: 'sunnier-days-ahead', title: 'SUNNIER DAYS AHEAD', date: '2025', description: 'The most meaningful show — 50 artists curated by Prince Palace in just 21 days. Art pieces arrived day-of. Pure creative spontaneity.', tag: 'Exhibition', heroImage: asset(SHOW_IMAGES['sunnier-days-ahead']), galleryImages: GALLERY_IMAGES.slice(0, 8).map(img => asset(img)), artists: ['Prince Palace', 'Love Akki', 'Jia', 'Theia', 'GRETNSS', 'MLSC'] },
+  { slug: 'we3-art-show', title: 'WE3 ART SHOW', date: '2024', description: 'Third edition of the Wholesome Era group show. Multi-medium, anti-white-wall, community-first.', tag: 'Exhibition', heroImage: asset(SHOW_IMAGES['we3-art-show']), galleryImages: GALLERY_IMAGES.slice(8, 16).map(img => asset(img)), artists: ['Prince Palace', 'Love Akki', 'Jia', 'Ephemeral', 'Hart St'] },
+  { slug: 'art-intelligence', title: 'ART INTELLEGIENCE', date: '2024', description: 'Show series examining the intersection of art and intelligence — human creativity in the age of AI.', tag: 'Series', heroImage: asset(SHOW_IMAGES['art-intelligence']), galleryImages: GALLERY_IMAGES.slice(16, 22).map(img => asset(img)), artists: ['Prince Palace', 'Theia', 'GRETNSS'] },
+  { slug: 'wholesome-holidayz', title: 'WHOLESOME HOLIDAYZ', date: '2023', description: 'Seasonal celebration bringing the crew together. Art, music, and community for the holidays.', tag: 'Event', heroImage: asset(SHOW_IMAGES['wholesome-holidayz']), galleryImages: GALLERY_IMAGES.slice(22, 28).map(img => asset(img)), artists: ['Prince Palace', 'Love Akki', 'MLSC', 'Hart St'] },
+  { slug: 'we2', title: 'WE2', date: '2023', description: 'Second edition. Growing the family. More artists, more mediums, same anti-hierarchy energy.', tag: 'Exhibition', heroImage: asset(SHOW_IMAGES['we2']), galleryImages: GALLERY_IMAGES.slice(28, 36).map(img => asset(img)), artists: ['Prince Palace', 'Love Akki', 'Jia', 'Theia'] },
+  { slug: '21-hours-wishes', title: '21 HOURS WISHES', date: '2023', description: 'A marathon creative session — 21 hours of non-stop art-making, wishing, and building.', tag: 'Project', heroImage: asset(SHOW_IMAGES['21-hours-wishes']), galleryImages: GALLERY_IMAGES.slice(36, 42).map(img => asset(img)), artists: ['Prince Palace', 'Ephemeral'] },
+  { slug: 'wholesome-era', title: 'WHOLESOME ERA 1', date: '2022', description: 'Where it all began. The first unconventional group art show, rejecting the white-wall gallery format forever.', tag: 'Exhibition', heroImage: asset(SHOW_IMAGES['wholesome-era']), galleryImages: GALLERY_IMAGES.slice(42, 50).map(img => asset(img)), artists: ['Prince Palace', 'Love Akki', 'Jia'] },
+];
+
+// ─── MONTHLY GALLERIES ────────────────────────────────────
+
+/** @type {GalleryMonth[]} */
+export const GALLERY_MONTHS = [
+  { slug: 'february-2025', title: 'Monthly Gallery 2-10/2025', month: 2, year: 2025, images: GALLERY_IMAGES.slice(50, 60).map(img => asset(img)) },
+  { slug: 'january-2025', title: 'Monthly Gallery 1/2025', month: 1, year: 2025, images: GALLERY_IMAGES.slice(60, 70).map(img => asset(img)) },
 ];
 
 // ─── CATEGORIES ────────────────────────────────────────────

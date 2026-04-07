@@ -178,13 +178,38 @@ export const GALLERY_IMAGES = [
   'ad420a_c01a3bf5b4c046a3aa249c6c1e7c7c75.jpg',
 ];
 
+// ─── SHOW HERO IMAGES ───────────────────────────────────────
+
+/** @type {Record<string, string>} Show/event hero images mapped by slug */
+export const SHOW_IMAGES = {
+  'wholesome-era':      '67edff_d00a4775c7374acb8b1810589393daf1.jpg',
+  'we2':                '67edff_b48936e957ca47bfbb1f56346729ca5b.jpg',
+  '21-hours-wishes':    '67edff_8bc80441ce97493599d1162941aec861.jpg',
+  'wholesome-holidayz': '67edff_da3bd8f4a0864906ae83d26387a5763e.jpg',
+  'art-intelligence':   '67edff_e22b6588ab4847fabfa00d33f94b707b.jpg',
+  'we3-art-show':       '67edff_c48231859e514116ab4d83cc171c5ccd.jpg',
+  'sunnier-days-ahead': '67edff_05d4c2a1233d41438da83f74e1206813.jpg',
+};
+
+// ─── CREW IMAGES ────────────────────────────────────────────
+
+/** @type {Record<string, string>} Founding crew member portraits */
+export const CREW_IMAGES = {
+  'sim':    '67edff_sim_portrait.jpg',
+  'arick':  '67edff_arick_portrait.jpg',
+};
+
 // ─── BRANDING ───────────────────────────────────────────────
 
-/** @type {Record<string, string>} Logo and branding assets (verified from ASSET_MANIFEST global assets) */
+/** @type {Record<string, string>} Logo and branding assets */
 export const BRANDING = {
-  'favicon':          '67edff_5fe3171449cc4697b3d72fda7fa5643c.jpg',  // site icon (all pages)
-  'logo':             '67edff_221c4c6dac6149dcb2f2e1181cc85929.jpg',  // WSE logo/header (all pages)
-  'brand-mark':       '67edff_90aa060865ee4326985859fba4c19739.jpg',  // brand mark (all pages)
-  'brand-element-1':  '67edff_92817e49fd974f8da731343a960f695a.jpg',  // brand element (all pages)
-  'brand-element-2':  '67edff_994d3acaf6284727a9144d86736aa3cc.jpg',  // brand element (all pages)
+  'favicon':          '67edff_5fe3171449cc4697b3d72fda7fa5643c.jpg',
+  'favicon-png':      '67edff_5fe3171449cc4697b3d72fda7fa5643c.png',
+  'logo':             '67edff_221c4c6dac6149dcb2f2e1181cc85929.jpg',
+  'logo-png':         '67edff_221c4c6dac6149dcb2f2e1181cc85929.png',
+  'logo-svg-1':       'svg/wse-logo-1.svg',
+  'logo-svg-2':       'svg/wse-logo-2.svg',
+  'brand-mark':       '67edff_90aa060865ee4326985859fba4c19739.jpg',
+  'brand-element-1':  '67edff_92817e49fd974f8da731343a960f695a.jpg',
+  'brand-element-2':  '67edff_994d3acaf6284727a9144d86736aa3cc.jpg',
 };

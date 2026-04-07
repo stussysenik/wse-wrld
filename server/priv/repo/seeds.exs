@@ -7,6 +7,8 @@ alias WseApi.Catalog.Product
 alias WseApi.Artists.Artist
 alias WseApi.Events.Event
 alias WseApi.Faqs.Faq
+alias WseApi.Shows.Show
+alias WseApi.Galleries.GalleryMonth
 
 # ── Products (27) ──────────────────────────────────────────────────────────────
 
@@ -108,3 +110,135 @@ for attrs <- faqs do
 end
 
 IO.puts("Seeded #{length(faqs)} FAQs")
+
+# ── Gallery Months (2) ────────────────────────────────────────────────────────
+
+gallery_months = [
+  %{
+    slug: "january-2025",
+    title: "Monthly Gallery 1/2025",
+    month: 1,
+    year: 2025,
+    images: Jason.encode!([
+      "assets/67edff_01d2bed99c2a4330bdf80cf236ec0dda.jpg",
+      "assets/67edff_05d4c2a1233d41438da83f74e1206813.jpg",
+      "assets/67edff_07be06a96cd04136b33406e81ecf2db2.jpg",
+      "assets/67edff_0a81e774c2954aa3bc9423db5a1ae07e.jpg",
+      "assets/67edff_0bd75daf6b2d44e995a01bc1095566b9.jpg",
+      "assets/67edff_0bf67298c8744b44b3b6d19ed42b0d8a.jpg",
+      "assets/67edff_11cfa6837e254388b3221e98060135af.jpg",
+      "assets/67edff_13092141bc5346699332a8243ff1e523.jpg",
+      "assets/67edff_151f6134b7d84551ba7888a4e63b7c9b.jpg",
+      "assets/67edff_1884a96164a14f1bb8fcff4fad666126.jpg"
+    ])
+  },
+  %{
+    slug: "february-2025",
+    title: "Monthly Gallery 2-10/2025",
+    month: 2,
+    year: 2025,
+    images: Jason.encode!([
+      "assets/67edff_1aecc37fe4bd4e8a8696fda2ef968f7c.jpg",
+      "assets/67edff_1e21af4e97db41e78430b6d7ae305b1b.jpg",
+      "assets/67edff_20c8e85b07954b4b9c35a86e71fba69a.jpg",
+      "assets/67edff_271ce681ec36455daa219f55734b4e3d.jpg",
+      "assets/67edff_287a1632bb0d4908a43f9f309b0fcaf9.jpg",
+      "assets/67edff_2a2dbc5c6bf843c5944eb3a52b1612c5.jpg",
+      "assets/67edff_2b832cc457d44646a1a948f6239efa1b.jpg",
+      "assets/67edff_2dfda4dea16a45f8a512087c9ed43558.jpg",
+      "assets/67edff_2f281f059506459ebac2e9362e01e57c.jpg",
+      "assets/67edff_36b527d0ea6548bd8686b7a9de081678.jpg"
+    ])
+  }
+]
+
+for attrs <- gallery_months do
+  %GalleryMonth{}
+  |> GalleryMonth.changeset(attrs)
+  |> Repo.insert!()
+end
+
+IO.puts("Seeded #{length(gallery_months)} gallery months")
+
+# ── Shows (7) ─────────────────────────────────────────────────────────────────
+
+shows = [
+  %{
+    slug: "wholesome-era",
+    title: "WHOLESOME ERA 1",
+    date: "2022",
+    description: "Where it all began. The first unconventional group art show, rejecting the white-wall gallery format forever.",
+    tag: "Exhibition",
+    hero_image: "67edff_d00a4775c7374acb8b1810589393daf1.jpg",
+    gallery_images: Jason.encode!(["assets/67edff_01d2bed99c2a4330bdf80cf236ec0dda.jpg", "assets/67edff_07be06a96cd04136b33406e81ecf2db2.jpg", "assets/67edff_0a81e774c2954aa3bc9423db5a1ae07e.jpg"]),
+    artists: Jason.encode!(["Prince Palace", "Love Akki", "Hart St", "Ephemeral"])
+  },
+  %{
+    slug: "we2",
+    title: "WE2",
+    date: "2023",
+    description: "Second edition. Growing the family. More artists, more mediums, same anti-hierarchy energy.",
+    tag: "Exhibition",
+    hero_image: "67edff_b48936e957ca47bfbb1f56346729ca5b.jpg",
+    gallery_images: Jason.encode!(["assets/67edff_0bd75daf6b2d44e995a01bc1095566b9.jpg", "assets/67edff_0bf67298c8744b44b3b6d19ed42b0d8a.jpg", "assets/67edff_11cfa6837e254388b3221e98060135af.jpg", "assets/67edff_13092141bc5346699332a8243ff1e523.jpg"]),
+    artists: Jason.encode!(["Prince Palace", "Love Akki", "Jia", "Theia", "GRETNSS", "MLSC"])
+  },
+  %{
+    slug: "21-hours-wishes",
+    title: "21 HOURS WISHES",
+    date: "2023",
+    description: "A marathon creative session — 21 hours of non-stop art-making, wishing, and building.",
+    tag: "Project",
+    hero_image: "67edff_8bc80441ce97493599d1162941aec861.jpg",
+    gallery_images: Jason.encode!(["assets/67edff_151f6134b7d84551ba7888a4e63b7c9b.jpg", "assets/67edff_1884a96164a14f1bb8fcff4fad666126.jpg", "assets/67edff_1aecc37fe4bd4e8a8696fda2ef968f7c.jpg"]),
+    artists: Jason.encode!(["Prince Palace", "Love Akki", "Hart St", "MLSC", "Ephemeral"])
+  },
+  %{
+    slug: "wholesome-holidayz",
+    title: "WHOLESOME HOLIDAYZ",
+    date: "2023",
+    description: "Seasonal celebration bringing the crew together. Art, music, and community for the holidays.",
+    tag: "Event",
+    hero_image: "67edff_da3bd8f4a0864906ae83d26387a5763e.jpg",
+    gallery_images: Jason.encode!(["assets/67edff_1e21af4e97db41e78430b6d7ae305b1b.jpg", "assets/67edff_20c8e85b07954b4b9c35a86e71fba69a.jpg", "assets/67edff_271ce681ec36455daa219f55734b4e3d.jpg"]),
+    artists: Jason.encode!(["Prince Palace", "GRETNSS", "MLSC", "Jia"])
+  },
+  %{
+    slug: "art-intelligence",
+    title: "ART INTELLEGIENCE",
+    date: "2024",
+    description: "Show series examining the intersection of art and intelligence — human creativity in the age of AI.",
+    tag: "Series",
+    hero_image: "67edff_e22b6588ab4847fabfa00d33f94b707b.jpg",
+    gallery_images: Jason.encode!(["assets/67edff_287a1632bb0d4908a43f9f309b0fcaf9.jpg", "assets/67edff_2a2dbc5c6bf843c5944eb3a52b1612c5.jpg", "assets/67edff_2b832cc457d44646a1a948f6239efa1b.jpg", "assets/67edff_2dfda4dea16a45f8a512087c9ed43558.jpg"]),
+    artists: Jason.encode!(["Prince Palace", "Theia", "Love Akki", "Ephemeral"])
+  },
+  %{
+    slug: "we3-art-show",
+    title: "WE3 ART SHOW",
+    date: "2024",
+    description: "Third edition of the Wholesome Era group show. Multi-medium, anti-white-wall, community-first.",
+    tag: "Exhibition",
+    hero_image: "67edff_c48231859e514116ab4d83cc171c5ccd.jpg",
+    gallery_images: Jason.encode!(["assets/67edff_2f281f059506459ebac2e9362e01e57c.jpg", "assets/67edff_36b527d0ea6548bd8686b7a9de081678.jpg", "assets/67edff_3bb9414550e84dc5bbaf7744bfdd98fc.jpg", "assets/67edff_429ce5577b2b4ff6aaa23beaedc2e983.jpg"]),
+    artists: Jason.encode!(["Prince Palace", "Love Akki", "Jia", "Theia", "GRETNSS", "Hart St", "MLSC", "Ephemeral"])
+  },
+  %{
+    slug: "sunnier-days-ahead",
+    title: "SUNNIER DAYS AHEAD",
+    date: "2025",
+    description: "The most meaningful show — 50 artists curated by Prince Palace in just 21 days. Art pieces arrived day-of. Pure creative spontaneity.",
+    tag: "Exhibition",
+    hero_image: "67edff_05d4c2a1233d41438da83f74e1206813.jpg",
+    gallery_images: Jason.encode!(["assets/67edff_429e2df38b124e6fb87ff54b70a53229.jpg", "assets/67edff_4b0251fe20aa4fae92051e7d11f6813a.jpg", "assets/67edff_51b9d908e230464eba4b90cd193438d5.jpg", "assets/67edff_537172fbba884f4f86307d3780a64475.jpg", "assets/67edff_577e618171a14730824aed86a60e569a.jpg"]),
+    artists: Jason.encode!(["Prince Palace", "Love Akki", "Jia", "Theia", "GRETNSS", "Hart St", "MLSC", "Ephemeral"])
+  }
+]
+
+for attrs <- shows do
+  %Show{}
+  |> Show.changeset(attrs)
+  |> Repo.insert!()
+end
+
+IO.puts("Seeded #{length(shows)} shows")

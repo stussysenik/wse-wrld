@@ -1,0 +1,9 @@
+_build/
+deps/
+node_modules/
+.git
+*.db
+*.db-*
+test/
+.elixir_ls/
+tmp/

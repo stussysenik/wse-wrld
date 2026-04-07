@@ -5,9 +5,9 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import { PRODUCTS, ARTISTS, EVENTS, FAQS, CATEGORIES, GALLERY_IMAGES } from '../src/lib/data.js';
+import { PRODUCTS, ARTISTS, EVENTS, FAQS, CATEGORIES, GALLERY_IMAGES, SHOWS, GALLERY_MONTHS, CREW } from '../src/lib/data.js';
 import { parseHash, navigate } from '../src/lib/router-utils.js';
-import { asset, PRODUCT_IMAGES, ARTIST_IMAGES, PAGE_IMAGES, BRANDING } from '../src/lib/assets.js';
+import { asset, PRODUCT_IMAGES, ARTIST_IMAGES, PAGE_IMAGES, BRANDING, SHOW_IMAGES, CREW_IMAGES } from '../src/lib/assets.js';
 
 // ─── ROUTER ─────────────────────────────────────────────────
 
@@ -49,11 +49,21 @@ describe('Router', () => {
   });
 
   it('all expected routes are represented', () => {
-    const validPaths = ['', 'home', 'about', 'market', 'product', 'roster', 'gallery', 'community', 'events', 'faq', 'admin'];
+    const validPaths = ['', 'home', 'about', 'market', 'product', 'roster', 'gallery', 'community', 'events', 'faq', 'admin', 'archive', 'store-policy', 'shipping-returns', 'production'];
     validPaths.forEach(p => {
       const { path } = parseHash(`#${p}`);
       expect(path).toBe(p);
     });
+  });
+
+  it('parameterized show routes parse correctly', () => {
+    const { path } = parseHash('#show/sunnier-days-ahead');
+    expect(path).toBe('show/sunnier-days-ahead');
+  });
+
+  it('parameterized gallery routes parse correctly', () => {
+    const { path } = parseHash('#gallery-detail/january-2025');
+    expect(path).toBe('gallery-detail/january-2025');
   });
 });
 
@@ -279,6 +289,100 @@ describe('Cross-cutting integrity', () => {
   it('product lookup returns undefined for invalid ID', () => {
     const found = PRODUCTS.find(p => p.id === 'nonexistent-product');
     expect(found).toBeUndefined();
+  });
+});
+
+// ─── DATA: SHOWS ───────────────────────────────────────────
+
+describe('Shows', () => {
+  it('has exactly 7 shows', () => {
+    expect(SHOWS.length).toBe(7);
+  });
+
+  it('all shows have required fields', () => {
+    SHOWS.forEach(s => {
+      expect(s.slug).toBeTruthy();
+      expect(s.title).toBeTruthy();
+      expect(s.date).toBeTruthy();
+      expect(s.description).toBeTruthy();
+      expect(s.tag).toBeTruthy();
+      expect(s.heroImage).toMatch(/^assets\//);
+      expect(Array.isArray(s.galleryImages)).toBe(true);
+      expect(Array.isArray(s.artists)).toBe(true);
+    });
+  });
+
+  it('show slugs are unique', () => {
+    const slugs = SHOWS.map(s => s.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+  });
+
+  it('shows are in reverse chronological order', () => {
+    for (let i = 0; i < SHOWS.length - 1; i++) {
+      expect(parseInt(SHOWS[i].date)).toBeGreaterThanOrEqual(parseInt(SHOWS[i + 1].date));
+    }
+  });
+
+  it('every show slug has a SHOW_IMAGES entry', () => {
+    SHOWS.forEach(s => {
+      expect(SHOW_IMAGES[s.slug]).toBeTruthy();
+    });
+  });
+});
+
+// ─── DATA: GALLERY MONTHS ──────────────────────────────────
+
+describe('Gallery Months', () => {
+  it('has at least 2 monthly galleries', () => {
+    expect(GALLERY_MONTHS.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('all gallery months have required fields', () => {
+    GALLERY_MONTHS.forEach(g => {
+      expect(g.slug).toBeTruthy();
+      expect(g.title).toBeTruthy();
+      expect(g.month).toBeGreaterThan(0);
+      expect(g.year).toBeGreaterThan(2020);
+      expect(Array.isArray(g.images)).toBe(true);
+    });
+  });
+});
+
+// ─── DATA: CREW ────────────────────────────────────────────
+
+describe('Crew', () => {
+  it('has SIM and ARICK', () => {
+    const names = CREW.map(c => c.name);
+    expect(names).toContain('SIM');
+    expect(names).toContain('ARICK');
+  });
+
+  it('crew members have location and skills', () => {
+    CREW.forEach(c => {
+      expect(c.name).toBeTruthy();
+      expect(c.role).toBeTruthy();
+      expect(c.location).toBeTruthy();
+      expect(c.skills.length).toBeGreaterThan(0);
+      expect(c.img).toMatch(/^assets\//);
+    });
+  });
+});
+
+// ─── ASSETS: NEW EXPORTS ───────────────────────────────────
+
+describe('New Asset Exports', () => {
+  it('SHOW_IMAGES has entries for all 7 shows', () => {
+    expect(Object.keys(SHOW_IMAGES).length).toBe(7);
+  });
+
+  it('CREW_IMAGES has entries for SIM and ARICK', () => {
+    expect(CREW_IMAGES['sim']).toBeTruthy();
+    expect(CREW_IMAGES['arick']).toBeTruthy();
+  });
+
+  it('BRANDING has SVG logo entries', () => {
+    expect(BRANDING['logo-svg-1']).toBeTruthy();
+    expect(BRANDING['logo-svg-2']).toBeTruthy();
   });
 });
 
